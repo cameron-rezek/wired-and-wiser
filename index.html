@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wired &amp; Wiser</title>
+<meta name="description" content="Patient, in-person tech help for older adults on the Seattle Eastside. I come to your home and work at your pace.">
+<meta property="og:title" content="Wired &amp; Wiser">
+<meta property="og:description" content="Tech help that makes house calls. Patient, in-person help for older adults on the Seattle Eastside.">
+<meta property="og:type" content="website">
+<!-- Preview only: this line asks Google not to list the site yet. Delete it at launch. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%230E4F40'/%3E%3Cg fill='none' stroke='%23FFC83D' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11 L15 17 L24 13 L33 17 L42 11'/%3E%3Ccircle cx='15' cy='27' r='7.5'/%3E%3Ccircle cx='33' cy='27' r='7.5'/%3E%3C/g%3E%3Ccircle cx='15' cy='27' r='2.8' fill='%23FFC83D'/%3E%3Ccircle cx='33' cy='27' r='2.8' fill='%23FFC83D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600&family=Zilla+Slab:wght@500;600;700&display=swap">
+
+<!--
+  ============================================================
+  TO CHANGE THE NAME, TAGLINE, PHONE OR EMAIL:
+  scroll to the bottom of this file and edit the SITE block.
+  Everything on the page updates from there.
+  ============================================================
+-->
+
+<style>
+  /* Layout: a pine-green opening with a printed snapshot of Cameron, then plain ruled
+     sections on white, like a well-set neighborhood flyer. No cards, no pills. */
+  :root {
+    --paper: #FFFFFF;
+    --wash: #F1F5F2;
+    --ink: #12241D;
+    --ink-soft: #3A4F46;
+    --rule: #C9D6CF;
+    --pine: #0E4F40;
+    --pine-deep: #0A3B30;
+    --pine-soft: #D3E8DF;
+    --sun: #FFC83D;
+    --sun-ink: #1B1705;
+
+    --font-display: "Zilla Slab", Rockwell, Georgia, serif;
+    --font-body: "Atkinson Hyperlegible", Verdana, "Segoe UI", sans-serif;
+    --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+    --measure: 38rem;
+    --wide: 66rem;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    line-height: 1.6;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--pine); text-underline-offset: 0.18em; }
+  a:focus-visible, button:focus-visible {
+    outline: 4px solid var(--sun);
+    outline-offset: 3px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.1;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h2 { font-size: clamp(2rem, 4.5vw, 2.75rem); font-weight: 700; letter-spacing: -0.01em; }
+  h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; }
+  p { margin: 0; }
+  [hidden] { display: none !important; }
+
+  .wrap {
+    max-width: var(--wide);
+    margin-inline: auto;
+    padding-left: max(22px, env(safe-area-inset-left, 0px));
+    padding-right: max(22px, env(safe-area-inset-right, 0px));
+  }
+  .stack { display: flex; flex-direction: column; gap: 1.1rem; }
+  .narrow { max-width: var(--measure); }
+  .soft { color: var(--ink-soft); }
+
+  /* ---------- Opening ---------- */
+  .hero { background: var(--pine); color: #fff; }
+  .hero .wrap { padding-block: 1.5rem 4rem; }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.7rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .brand svg { width: 2.7rem; height: 2.7rem; flex: none; }
+  .where { font-size: 1.05rem; color: var(--pine-soft); }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 3rem 4rem;
+    align-items: center;
+    margin-top: 3.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6.6vw, 4.4rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+  }
+  .hero .lede {
+    font-size: 1.4rem;
+    line-height: 1.5;
+    max-width: 33rem;
+    margin-top: 1.5rem;
+    color: var(--pine-soft);
+  }
+  .hero .lede strong { color: #fff; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.25rem; }
+  .button {
+    display: inline-block;
+    background: var(--sun);
+    color: var(--sun-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    text-decoration: none;
+    padding: 0.85rem 1.5rem;
+    border: 0;
+    border-radius: 4px;
+    box-shadow: 0 3px 0 var(--pine-deep);
+    cursor: pointer;
+  }
+  .button:hover { background: #FFD564; }
+  .button small { display: block; font-family: var(--font-body); font-size: 1.1rem; font-weight: 700; }
+  .button, .big-phone { font-variant-numeric: lining-nums; }
+  .button.is-call { font-size: 1.7rem; }
+  @media (max-width: 34rem) {
+    .button.is-call { display: block; width: 100%; text-align: center; }
+  }
+  .cta .quiet { color: #fff; font-weight: 700; }
+
+  /* The snapshot */
+  .snap {
+    margin: 0;
+    justify-self: center;
+    width: min(100%, 19rem);
+    background: #fff;
+    padding: 0.75rem 0.75rem 0.5rem;
+    transform: rotate(2.2deg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 14px 30px rgba(4, 30, 23, 0.45);
+  }
+  .snap img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  .snap figcaption {
+    font-family: var(--font-hand);
+    font-size: 1.75rem;
+    line-height: 1.15;
+    color: var(--ink);
+    text-align: center;
+    padding: 0.5rem 0 0.25rem;
+  }
+  @media (max-width: 46rem) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); margin-top: 2.5rem; }
+    .snap { width: min(100%, 15rem); justify-self: start; margin-left: 0.5rem; }
+  }
+
+  /* ---------- Sections ---------- */
+  section .wrap { padding-block: 4rem; }
+  .tinted { background: var(--wash); }
+
+  /* Sound familiar? */
+  .asks {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4rem;
+    border-top: 2px solid var(--ink);
+  }
+  .asks li {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+  }
+  .asks img { display: block; width: 7rem; height: 7rem; object-fit: contain; }
+  .asks div { display: flex; flex-direction: column; gap: 0.4rem; padding-left: 0.5rem; }
+  .asks h3 { text-indent: -0.55em; }
+  .asks p { color: var(--ink-soft); }
+  @media (max-width: 58rem) {
+    .asks { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* On a phone the drawing sits beside the heading only, so the text gets the full width. */
+  @media (max-width: 34rem) {
+    .asks li { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem 1.25rem; }
+    .asks img { width: 5.5rem; height: 5.5rem; }
+    .asks div { display: contents; }
+    .asks h3 { padding-left: 0.5rem; }
+    .asks p { grid-column: 1 / -1; }
+  }
+  .cta-mid { margin-top: 2rem; }
+  .also { margin-top: 2rem; font-weight: 700; max-width: var(--measure); }
+
+  /* How a visit works */
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 2.5rem 3rem;
+  }
+  .steps li {
+    counter-increment: step;
+    border-top: 2px solid var(--ink);
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .steps li::before {
+    content: counter(step);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--pine);
+  }
+  .steps p { color: var(--ink-soft); }
+
+  /* The note from Cameron */
+  .note { max-width: var(--measure); }
+  .note h2 { margin-bottom: 0.4rem; }
+  .signature {
+    font-family: var(--font-hand);
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--pine);
+    margin-top: 0.5rem;
+  }
+
+  /* Two audiences */
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 3rem 4rem;
+  }
+  .pair > div { min-width: 0; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+  .pair h2 { font-size: clamp(1.7rem, 3.5vw, 2.1rem); }
+
+  /* Where we go */
+  .towns {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3.6vw, 2rem);
+    line-height: 1.3;
+    color: var(--pine);
+  }
+  .towns li:not(:last-child)::after { content: "\00B7"; margin: 0 0.6rem; color: var(--ink-soft); }
+  @media (max-width: 34rem) {
+    .towns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 1.5rem; }
+    .towns li:not(:last-child)::after { content: none; }
+  }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--pine); color: #fff; }
+  .contact .wrap { padding-block: 4.5rem; }
+  .contact p { color: var(--pine-soft); }
+  .big-phone {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    line-height: 1.05;
+    color: var(--sun);
+    text-decoration: none;
+    white-space: nowrap;
+    margin-top: 1.5rem;
+  }
+  .big-phone:hover { text-decoration: underline; text-decoration-thickness: 4px; }
+  .contact .email-line { margin-top: 0.75rem; font-size: 1.35rem; color: #fff; }
+  .contact .email-line a { color: #fff; font-weight: 700; overflow-wrap: anywhere; }
+
+  .message-form {
+    margin-top: 3rem;
+    max-width: 38rem;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 4px;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    scroll-margin-top: 1rem;
+  }
+  .contact .message-form p { color: var(--ink-soft); }
+  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .field label { font-weight: 700; }
+  .field input, .field select, .field textarea {
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 2px solid var(--ink-soft);
+    border-radius: 4px;
+    padding: 0.7rem 0.8rem;
+    width: 100%;
+    min-height: 3.2rem;
+  }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+    outline: 4px solid var(--sun);
+    outline-offset: 2px;
+  }
+  .field.hp { position: absolute; left: -9999px; }
+  .message-form .button { align-self: flex-start; box-shadow: 0 3px 0 #C99A1E; }
+  .message-form .button[disabled] { opacity: 0.6; cursor: default; }
+  .contact .message-form .form-status { font-weight: 700; color: var(--ink); }
+  .form-status:empty { display: none; }
+
+  footer { background: var(--pine-deep); color: var(--pine-soft); }
+  footer .wrap { padding-block: 1.75rem; font-size: 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  footer strong { color: #fff; font-family: var(--font-display); font-size: 1.2rem; }
+
+  /* Call and Text bar: phones only, shown once the top button has scrolled away */
+  .callbar { display: none; }
+  @media (max-width: 46rem) {
+    .callbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 10;
+      background: var(--pine-deep);
+      padding: 0.75rem max(0.75rem, env(safe-area-inset-right, 0px)) max(0.75rem, env(safe-area-inset-bottom, 0px)) max(0.75rem, env(safe-area-inset-left, 0px));
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .callbar a {
+      background: var(--sun);
+      color: var(--sun-ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.5rem;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.7rem 0.5rem;
+      border-radius: 4px;
+    }
+    footer .wrap { padding-bottom: 7rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="none" stroke="#FFC83D" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 L14 17 L24 12 L34 17 L44 10"/><circle cx="14" cy="28" r="8.5"/><circle cx="34" cy="28" r="8.5"/></g>
+          <circle cx="14" cy="28" r="3.2" fill="#FFC83D"/><circle cx="34" cy="28" r="3.2" fill="#FFC83D"/>
+          <path d="M24 33 l3.2 4.5 L24 43 l-3.2 -5.5 Z" fill="#FFC83D"/>
+        </svg>
+        <span data-site="name">Wired &amp; Wiser</span>
+      </div>
+      <div class="where">Woodinville, Washington</div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1 data-site="tagline">Tech help that makes house calls.</h1>
+        <p class="lede"><strong>Patient, in-person help</strong> with your phone, TV, tablet and computer. I come to your home on the Seattle Eastside and work at your pace.</p>
+        <div class="cta">
+          <a class="button is-call" data-site-tel href="tel:+16232382242"><small>Call or text</small><span data-site="phone">623-238-2242</span></a>
+          <a class="quiet" href="#message" data-needs-form hidden>or send me a message</a>
+        </div>
+      </div>
+      <figure class="snap">
+        <img src="cameron.jpg" alt="Cameron, smiling, in a light blue shirt" width="520" height="520">
+        <figcaption>Cameron, at your door</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="help-h">
+    <div class="wrap">
+      <div>
+        <div class="stack narrow">
+          <h2 id="help-h">Sound familiar?</h2>
+          <p class="soft">These are the things people ask me about most. If one of them sounds like your house, that's a visit.</p>
+        </div>
+      </div>
+
+      <ul class="asks">
+        <li>
+          <img src="art/tablet-in-case.png" alt="" width="400" height="276">
+          <div>
+            <h3>&ldquo;I just want to see the grandkids on video.&rdquo;</h3>
+            <p>I set up FaceTime, Zoom or Google Meet, add your family, put a button on your home screen, and make a practice call together.</p>
+          </div>
+        </li>
+        <li>
+          <img src="art/tv-remote.png" alt="" width="343" height="400">
+          <div>
+            <h3>&ldquo;The TV says No Signal again.&rdquo;</h3>
+            <p>Fewer remotes, labeled buttons, your favorite channels, and no more getting stuck on the wrong input.</p>
+          </div>
+        </li>
+        <li>
+          <img src="art/phone-and-mug.png" alt="" width="400" height="338">
+          <div>
+            <h3>&ldquo;I can't read the screen, and I never hear it ring.&rdquo;</h3>
+            <p>Bigger text, a louder ringer, voicemail, favorites, and clearing out the clutter on your phone or tablet.</p>
+          </div>
+        </li>
+        <li>
+          <img src="art/wifi-router.png" alt="" width="383" height="400">
+          <div>
+            <h3>&ldquo;Is the wifi even working?&rdquo;</h3>
+            <p>I get every device on the right network, and make sure you aren't paying for internet you don't use.</p>
+          </div>
+        </li>
+        <li>
+          <img src="art/printed-photos.png" alt="" width="400" height="270">
+          <div>
+            <h3>&ldquo;All my photos are stuck on my phone.&rdquo;</h3>
+            <p>Getting photos off your phone, making albums, and sharing them with family.</p>
+          </div>
+        </li>
+        <li>
+          <img src="art/hearing-aids.png" alt="" width="346" height="400">
+          <div>
+            <h3>&ldquo;My hearing aids are supposed to work with my phone.&rdquo;</h3>
+            <p>I connect them, turn on captions, and show you the magnifier and voice control.</p>
+          </div>
+        </li>
+        <li>
+          <img src="art/reading-glasses-and-laptop.png" alt="" width="400" height="376">
+          <div>
+            <h3>&ldquo;The doctor's office wants me to log in to something.&rdquo;</h3>
+            <p>Logging in to MyChart and joining a video appointment on your own device.</p>
+          </div>
+        </li>
+        <li>
+          <img src="art/phone-and-speech-bubble.png" alt="" width="400" height="375">
+          <div>
+            <h3>&ldquo;Is this text really from my bank?&rdquo;</h3>
+            <p>Calm, practical help telling a real call, text or email from a fake one.</p>
+          </div>
+        </li>
+        <li>
+          <img src="art/new-phone-in-box.png" alt="" width="400" height="375">
+          <div>
+            <h3>&ldquo;My new phone is still in the box.&rdquo;</h3>
+            <p>A new phone, tablet or computer, set up from start to finish and explained in plain words.</p>
+          </div>
+        </li>
+      </ul>
+
+      <p class="also">Don't see your problem here? Ask anyway. If it has a screen or a plug, I can probably help.</p>
+      <p class="cta-mid"><a class="button is-call" data-site-tel href="tel:+16232382242"><small>Call or text</small><span data-site="phone">623-238-2242</span></a></p>
+    </div>
+  </section>
+
+  <section class="tinted" aria-labelledby="visit-h">
+    <div class="wrap">
+      <h2 id="visit-h">How a visit works</h2>
+      <ol class="steps">
+        <li>
+          <h3>You tell me what's going on</h3>
+          <p>Call or text. No need to know the right words for it. I'll tell you what a visit costs before I book anything.</p>
+        </li>
+        <li>
+          <h3>I come to you</h3>
+          <p>No call center and no one taking over your screen from far away. I sit down next to you, with your own devices, in your own home.</p>
+        </li>
+        <li>
+          <h3>I go at your pace</h3>
+          <p>Showing you the same thing three times until it clicks is part of the job. Nobody gets rushed and nobody gets talked down to.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="who-h">
+    <div class="wrap">
+      <div>
+      <div class="note stack">
+        <h2 id="who-h">Who's coming to your door</h2>
+        <p>Hi, I'm Cameron. I'm the one who'll be knocking, every visit.</p>
+        <p>I'm a Navy veteran. For five years I kept the computer network running on a guided-missile destroyer, and led the eight-person team that maintained it. After that I earned a degree in informatics at the University of Washington.</p>
+        <p>I got started with this as a volunteer at a senior living community, sitting down with residents one at a time to sort out their phones, tablets and TVs. On my first day, everyone I helped asked when I was coming back. I still hold help hours there twice a month.</p>
+        <p>I work out of Woodinville. I'm not in a hurry, and there's no such thing as a silly question.</p>
+        <p class="signature" aria-hidden="true">Cameron</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tinted" aria-label="Families and senior living communities">
+    <div class="wrap pair">
+      <div class="stack">
+        <h2>Calling for a parent?</h2>
+        <p>A lot of my calls come from sons and daughters who can't always be there to help. I can be the patient person who sits down with your mom or dad, gets things working, and comes back when something new comes up.</p>
+      </div>
+      <div class="stack">
+        <h2>Senior living communities</h2>
+        <p>I also hold regular hours on site: one-on-one sign-up slots for residents, and friendly group talks on how to spot a scam. I work alongside your staff and your IT team, not around them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="area-h">
+    <div class="wrap">
+      <div class="stack narrow">
+        <h2 id="area-h">Where I go</h2>
+        <p class="soft">I'm based in Woodinville and visit homes and senior living communities across the Eastside.</p>
+      </div>
+      <ul class="towns">
+        <li>Woodinville</li>
+        <li>Bothell</li>
+        <li>Kenmore</li>
+        <li>Kirkland</li>
+        <li>Redmond</li>
+        <li>Bellevue</li>
+        <li>Sammamish</li>
+      </ul>
+      <p class="also">A little outside these? Ask. I may still be able to come.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="stack narrow">
+        <h2 id="contact-h">Call or text me</h2>
+        <p>Tell me what's been giving you trouble. I answer every call and text myself.</p>
+      </div>
+      <a class="big-phone" data-site-tel href="tel:+16232382242"><span data-site="phone">623-238-2242</span></a>
+      <p class="email-line" id="email-line" hidden>Or email <a id="email-link" href="#"></a></p>
+
+      <!-- The form stays hidden until "form" is set in the SITE block below. -->
+      <form class="message-form" id="message" name="contact" method="POST" data-netlify="true" netlify-honeypot="_gotcha" novalidate hidden>
+        <input type="hidden" name="form-name" value="contact">
+        <div class="stack">
+          <h3>Rather type than call?</h3>
+          <p>Tell me a little about what's going on, for you or for a parent, and I'll get back to you.</p>
+        </div>
+        <div class="field">
+          <label for="cf-name">Your name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="cf-reach">Your phone number or email</label>
+          <input id="cf-reach" name="reach" type="text" required>
+        </div>
+        <div class="field">
+          <label for="cf-who">Who is the help for?</label>
+          <select id="cf-who" name="who">
+            <option>Me</option>
+            <option>My mom or dad</option>
+            <option>Another family member or friend</option>
+            <option>Residents at a senior living community</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-msg">What's been giving you trouble?</label>
+          <textarea id="cf-msg" name="message" rows="5" required></textarea>
+        </div>
+        <div class="field hp" aria-hidden="true">
+          <label for="cf-site">Leave this box empty</label>
+          <input id="cf-site" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="button" type="submit" id="cf-send">Send message</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong data-site="name">Wired &amp; Wiser</strong>
+    <span>In-home tech help for older adults. Woodinville, Washington.</span>
+    <span>This site is set in Atkinson Hyperlegible, a typeface from the Braille Institute made to be easier to read.</span>
+  </div>
+</footer>
+
+<nav class="callbar" id="callbar" aria-label="Contact" hidden>
+  <a data-site-tel href="tel:+16232382242">Call me</a>
+  <a data-site-sms href="sms:+16232382242">Text me</a>
+</nav>
+
+<script>
+  /* ============================================================
+     EDIT HERE. Change the text between the quotes and save.
+     ============================================================ */
+  var SITE = {
+    name: "Wired & Wiser",
+    tagline: "Tech help that makes house calls.",
+    phone: "623-238-2242",
+    /* Leave email empty ("") to keep it off the page. */
+    email: "",
+    /* The message form is hidden while this is empty ("").
+       Set it to "netlify" if the site is hosted on Netlify with form
+       detection turned on, or paste a Formspree address
+       (it looks like https://formspree.io/f/abcdwxyz). */
+    form: ""
+  };
+
+  document.querySelectorAll("[data-site]").forEach(function (el) {
+    var value = SITE[el.getAttribute("data-site")];
+    if (value) el.textContent = value;
+  });
+  if (SITE.name) document.title = SITE.name;
+
+  if (SITE.phone) {
+    var digits = SITE.phone.replace(/\D/g, "");
+    document.querySelectorAll("[data-site-tel]").forEach(function (a) {
+      a.setAttribute("href", "tel:+1" + digits);
+    });
+    document.querySelectorAll("[data-site-sms]").forEach(function (a) {
+      a.setAttribute("href", "sms:+1" + digits);
+    });
+  }
+
+  /* Show the phone Call and Text bar only after the top button scrolls out of view. */
+  (function () {
+    var bar = document.getElementById("callbar");
+    var top = document.querySelector(".hero .cta");
+    if (!("IntersectionObserver" in window)) { bar.hidden = false; return; }
+    new IntersectionObserver(function (entries) {
+      bar.hidden = entries[0].isIntersecting;
+    }).observe(top);
+  })();
+
+  if (SITE.email) {
+    var link = document.getElementById("email-link");
+    link.textContent = SITE.email;
+    link.href = "mailto:" + SITE.email;
+    document.getElementById("email-line").hidden = false;
+  }
+
+  (function () {
+    var form = document.getElementById("message");
+    if (!SITE.form) return;
+    form.hidden = false;
+    document.querySelectorAll("[data-needs-form]").forEach(function (el) { el.hidden = false; });
+
+    var status = document.getElementById("form-status");
+    var send = document.getElementById("cf-send");
+    var callUs = SITE.phone ? " Please call or text " + SITE.phone + " instead." : "";
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        status.textContent = "Please fill in your name, how to reach you, and a short message.";
+        return;
+      }
+      send.disabled = true;
+      status.textContent = "Sending...";
+      var data = new FormData(form);
+      var request = SITE.form === "netlify"
+        ? fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(data).toString()
+          })
+        : fetch(SITE.form, { method: "POST", headers: { Accept: "application/json" }, body: data });
+      request.then(function (response) {
+        if (!response.ok) throw new Error("not sent");
+        form.reset();
+        status.textContent = "Thank you. I got your message and will get back to you soon.";
+      }).catch(function () {
+        status.textContent = "Sorry, that didn't go through." + callUs;
+      }).then(function () { send.disabled = false; });
+    });
+  })();
+</script>
+</body>
+</html>
