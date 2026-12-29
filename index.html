@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wired &amp; Wiser</title>
-<meta name="description" content="Patient, in-person tech help for older adults in Seattle and on the Eastside. I come to your home and work at your pace.">
+<meta name="description" content="Dependable, patient, in-person tech help for older adults in Seattle and on the Eastside. I come to your home and work at your pace.">
 <meta property="og:title" content="Wired &amp; Wiser">
-<meta property="og:description" content="Tech help that makes house calls. Patient, in-person help for older adults in Seattle and on the Eastside.">
+<meta property="og:description" content="Tech help that makes house calls. Dependable, patient, in-person help for older adults in Seattle and on the Eastside.">
 <meta property="og:type" content="website">
 <!-- Preview only: this line asks Google not to list the site yet. Delete it at launch. -->
 <meta name="robots" content="noindex">
@@ -224,8 +224,8 @@
     margin: 2.5rem 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 2.5rem 3rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 4rem;
   }
   .steps li {
     counter-increment: step;
@@ -245,6 +245,10 @@
     color: var(--pine);
   }
   .steps p { color: var(--ink-soft); }
+  .steps strong { color: var(--ink); }
+  @media (max-width: 46rem) {
+    .steps { grid-template-columns: minmax(0, 1fr); }
+  }
 
   /* The note from Cameron */
   .note { max-width: var(--measure); }
@@ -392,7 +396,7 @@
     <div class="hero-grid">
       <div>
         <h1 data-site="tagline">Tech help that makes house calls.</h1>
-        <p class="lede"><strong>Patient, in-person help</strong> with your phone, TV, tablet and computer. I come to your home in Seattle or on the Eastside and work at your pace.</p>
+        <p class="lede"><strong>Dependable, patient, in-person help</strong> with your phone, TV, tablet and computer. I come to your home in Seattle or on the Eastside and work at your pace.</p>
         <div class="cta">
           <a class="button is-call" data-site-tel href="tel:+16232382242"><small>Call or text</small><span data-site="phone">623-238-2242</span></a>
           <a class="quiet" href="#message" data-needs-form hidden>or send me a message</a>
@@ -412,7 +416,7 @@
       <div>
         <div class="stack narrow">
           <h2 id="help-h">Sound familiar?</h2>
-          <p class="soft">These are the things people ask me about most. If one of them sounds like your house, that's a visit.</p>
+          <p class="soft">These are the things people ask me about most. If one of them sounds like your house, that's worth a visit.</p>
         </div>
       </div>
 
@@ -425,17 +429,24 @@
           </div>
         </li>
         <li>
-          <img src="art/tv-remote.png" alt="" width="343" height="400">
-          <div>
-            <h3>&ldquo;The TV says No Signal again.&rdquo;</h3>
-            <p>Fewer remotes, labeled buttons, your favorite channels, and no more getting stuck on the wrong input.</p>
-          </div>
-        </li>
-        <li>
           <img src="art/phone-and-mug.png" alt="" width="400" height="338">
           <div>
             <h3>&ldquo;I can't read the screen, and I never hear it ring.&rdquo;</h3>
             <p>Bigger text, a louder ringer, voicemail, favorites, and clearing out the clutter on your phone or tablet.</p>
+          </div>
+        </li>
+        <li>
+          <img src="art/tv-no-signal.png" alt="" width="400" height="251">
+          <div>
+            <h3>&ldquo;The TV says No Signal again.&rdquo;</h3>
+            <p>I get your picture back, label the buttons that matter, and show you how to get unstuck from the wrong input.</p>
+          </div>
+        </li>
+        <li>
+          <img src="art/tv-remote.png" alt="" width="343" height="400">
+          <div>
+            <h3>&ldquo;We got a new TV and now there are three remotes.&rdquo;</h3>
+            <p>I set up new TVs from start to finish: your channels, your streaming apps, and as few remotes as possible.</p>
           </div>
         </li>
         <li>
@@ -462,7 +473,7 @@
         <li>
           <img src="art/reading-glasses-and-laptop.png" alt="" width="400" height="376">
           <div>
-            <h3>&ldquo;The doctor's office wants me to log in to something.&rdquo;</h3>
+            <h3>&ldquo;The doctor's office wants me to log in to their portal.&rdquo;</h3>
             <p>Logging in to MyChart and joining a video appointment on your own device.</p>
           </div>
         </li>
@@ -493,7 +504,7 @@
       <ol class="steps">
         <li>
           <h3>You tell me what's going on</h3>
-          <p>Call or text. No need to know the right words for it. I'll tell you what a visit costs before I book anything.</p>
+          <p>Call or text. No need to know the right words for it. We'll figure it out together.</p>
         </li>
         <li>
           <h3>I come to you</h3>
@@ -502,6 +513,10 @@
         <li>
           <h3>I go at your pace</h3>
           <p>Showing you the same thing three times until it clicks is part of the job. Nobody gets rushed and nobody gets talked down to.</p>
+        </li>
+        <li>
+          <h3>You know the cost up front</h3>
+          <p>A visit is <strong>$90 an hour</strong>, so what you pay depends on how long it takes. Before I book anything, I'll tell you about how long I expect yours to run. No surprise bills.</p>
         </li>
       </ol>
     </div>
